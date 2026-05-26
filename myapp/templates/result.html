@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+table{
+    border: 2px solid black;
+    border-collapse: collapse;
+}
+</style>
+<body>
+    
+    <table class="table" border="1">
+    <thead>
+        <tr>
+            <th scope="col">NAME</th>
+            <th scope="col">AGE</th>
+            <th scope="col">DOB</th>
+        </tr>
+    </thead>
+    <tbody>
+       {% for i in result %}
+        <tr>
+            <td>{{ i.name }}</td>
+            <td>{{ i.age }}</td>
+            <td>{{ i.dob }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+</body>
+</html>

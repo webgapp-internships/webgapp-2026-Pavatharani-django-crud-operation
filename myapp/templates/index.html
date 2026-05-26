@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <style>
+        form{
+            background-color: rgb(139, 138, 214);
+        }
+    </style>
+
+</head>
+<body>
+    <form>
+        <center>
+        <h1 style="color: pink;">LOGIN <span style="color: blue;">FORM</span></h1>
+        <label>email:</label>
+        <input type="email" name="email" required><br><br>
+        <label>Password :</label>
+        <input type="password" name="password" required><br><br>
+
+        <input type="submit" value="login">
+        <input type="reset" value="reset">
+        </center>
+    </form>
+    <nav class="nav">
+  <a href="{% url 'index' %}">home</a>
+  <img src="image3.jpg" class="img-fluid" >
+
+</nav>
+
+    
+</body>
+</html>
