@@ -27,6 +27,8 @@ table{
             <td>{{ i.name }}</td>
             <td>{{ i.age }}</td>
             <td>{{ i.dob }}</td>
+            <td><a href="{% url 'form_edit' i.id %}">edit</a></td>
+            <td><a href="{% url 'form_delete' i.id %}">delete</a></td>
         </tr>
         {% endfor %}
     </tbody>

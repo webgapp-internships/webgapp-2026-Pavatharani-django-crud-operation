@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from .models import Forms
 
 
@@ -11,12 +11,12 @@ def about(request):
 
 
 def forms(request):
-    if request.method == 'post':
-        name =request.post.get('name')
-        age =request.post.get('age')
-        dob =request.post.get('dob')
-        Forms.objects.Create(name=name,age=age,dob=dob)
-    return render(request,"Forms.html")
+    if request.method == 'POST':
+        name =request.POST.get('name')
+        age =request.POST.get('age')
+        dob =request.POST.get('dob')
+        Forms.objects.create(name=name,age=age,dob=dob)
+    return render(request,"forms.html")
 
 
 def result(request):
@@ -27,6 +27,18 @@ def result(request):
 
 
 
-def form_edit(request):
-    return render(request,"form_edit.html")
+def form_edit(request,id):
+    edit=Forms.objects.filter(id=id)
+    if request.method == 'POST':
+        name =request.POST.get('name')
+        age =request.POST.get('age')
+        dob =request.POST.get('dob')
+        Forms.objects.filter(id=id).update(name = name,age = age,dob = dob)
+    return render(request,'form_edit.html',{"edit":edit})
+
+
+def form_delete(request,id):
+    delete=Forms.objects.filter(id=id)
+    delete.delete()
+    return redirect("result")
 # Create your views here.
